@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Dad, will you send me money?</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      text-align: center;
+      background-color: #fff8f0;
+      margin-top: 100px;
+      overflow: hidden;
+    }
+    h1 {
+      color: #444;
+    }
+    .btn {
+      padding: 12px 28px;
+      margin: 12px;
+      border: none;
+      border-radius: 8px;
+      font-size: 16px;
+      cursor: pointer;
+      transition: transform 0.2s ease;
+      position: relative;
+    }
+    .btn:hover {
+      transform: scale(1.05);
+    }
+    .yes {
+      background-color: #ff7b7b;
+      color: white;
+    }
+    .no {
+      background-color: #ccc;
+      color: #333;
+      position: absolute;
+    }
+    .caption {
+      font-size: 14px;
+      color: #666;
+      margin-top: 12px;
+    }
+    .thanks {
+      font-size: 24px;
+      color: green;
+      margin-top: 20px;
+      display: none;
+    }
+    .money {
+      position: fixed;
+      top: -50px;
+      font-size: 30px;
+      animation: fall 3s linear forwards;
+    }
+    @keyframes fall {
+      to {
+        transform: translateY(100vh);
+        opacity: 0;
+      }
+    }
+  </style>
+</head>
+<body>
+  <h1>Dad, will you send me money?</h1>
+  <button class="btn yes" onclick="makeItRain()">Yes</button>
+  <button class="btn no" onclick="runAway(this)">No</button>
+  <div class="caption">*‘No’ seems a bit shy 😈</div>
+  <div class="thanks">Thanks sir 💚</div>
+
+  <script>
+    function runAway(button) {
+      const x = Math.random() * (window.innerWidth - 100);
+      const y = Math.random() * (window.innerHeight - 100);
+      button.style.left = x + "px";
+      button.style.top = y + "px";
+    }
+
+    function makeItRain() {
+      document.querySelector(".thanks").style.display = "block";
+      for (let i = 0; i < 20; i++) {
+        const money = document.createElement("div");
+        money.className = "money";
+        money.textContent = "💸";
+        money.style.left = Math.random() * window.innerWidth + "px";
+        document.body.appendChild(money);
+
+        setTimeout(() => {
+          money.remove();
+        }, 3000);
+      }
+    }
+  </script>
+</body>
+</html>
